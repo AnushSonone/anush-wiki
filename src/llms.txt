@@ -1,6 +1,6 @@
 # anush sonone
 
-> cs @ ut austin, class of 2028, business minor. incoming software engineering
+> cs @ ut austin, class of 2028, business minor. software engineering
 > intern at tesla on fx (factory execution system). works on products,
 > infrastructure, and distributed systems, usually with data and a bit of ml.
 
@@ -39,9 +39,8 @@ every page below is plain html and safe to read directly.
 
 ## experience
 
-- **tesla** — incoming software engineering intern on the fx (factory execution system)
-  team, working on distributed systems and infrastructure for factory software. not
-  started yet, so there is no shipped work to cite.
+- **tesla** — software engineering intern on the fx (factory execution system) team,
+  working on distributed systems and infrastructure for factory software.
 - **pwc** — ai engineering intern, oct-nov 2026. chunks llc agreements into
   schema-locked llms that extract ownership terms, saving the tax team 15+ hrs/week in
   pilot. 150+ page agreements finish in under 5 min by fanning chunks over azure service
