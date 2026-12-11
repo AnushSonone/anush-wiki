@@ -1,7 +1,7 @@
 # anush sonone
 
-> cs @ ut austin, class of 2028, business minor. ai engineering intern at pwc,
-> building llm agreement extraction for the tax team. works on products,
+> cs @ ut austin, class of 2028, business minor. incoming software engineering
+> intern at tesla on fx (factory execution system). works on products,
 > infrastructure, and distributed systems, usually with data and a bit of ml.
 
 this site is a personal wiki: semantic html, one stylesheet, no framework runtime.
@@ -39,6 +39,9 @@ every page below is plain html and safe to read directly.
 
 ## experience
 
+- **tesla** — incoming software engineering intern on the fx (factory execution system)
+  team, working on distributed systems and infrastructure for factory software. not
+  started yet, so there is no shipped work to cite.
 - **pwc** — ai engineering intern, oct-nov 2026. chunks llc agreements into
   schema-locked llms that extract ownership terms, saving the tax team 15+ hrs/week in
   pilot. 150+ page agreements finish in under 5 min by fanning chunks over azure service
@@ -49,12 +52,6 @@ every page below is plain html and safe to read directly.
   commit atomically through a transactional postgres outbox; redis streams workers
   reclaim crashed jobs with backoff retries and a dlq, delivering 16k+ notifications
   at-least-once.
-- **afterquery (yc w25)** — s3 artifact store that replays bad and failed browser-agent
-  tool calls, lifting manus ai's browser-agent accuracy 18%. persists each action's dom
-  snapshot, pre/post screenshots and har logs from kubernetes playwright pods; per-attempt
-  s3 prefixes and postgres transactions keep replays intact across pod crashes.
-- **cdk global** — iam "super admin" role across 44k+ dealerships; per-request auth with
-  node.js and dynamodb.
 
 ## contact
 

@@ -38,11 +38,10 @@ const ENTRY_NOTES: Record<string, string> = {};
 /** Human labels for the one-line index the model always sees. Order is display order. */
 const INDEX_LABELS: Array<[string, string]> = [
   ['overview', 'school'],
+  ['tesla', 'tesla'],
   ['pwc', 'pwc'],
   ['visa', 'visa'],
-  ['afterquery', 'afterquery'],
   ['profluento-ai', 'profluento'],
-  ['cdk-global', 'cdk global'],
   ['killmycluster', 'killmycluster'],
   ['faultline', 'faultline'],
   ['lapsynk', 'lapsynk'],
@@ -109,7 +108,7 @@ function tidyRole(line: string): string {
   return tidySpaces(line.replace(GLUED_CITY, '$1 $2'));
 }
 
-/** "AfterQuery (YC W25) Oct. 2025 – May 2026" → "AfterQuery"; "KillMyCluster: A ... | Go" → "KillMyCluster". */
+/** "Acme (YC W25) Oct. 2025 – May 2026" → "Acme"; "KillMyCluster: A ... | Go" → "KillMyCluster". */
 function entryName(header: string): string {
   const beforePipe = header.split('|')[0] ?? header;
   const noDates = beforePipe.replace(FROM_MONTH_YEAR, '');
