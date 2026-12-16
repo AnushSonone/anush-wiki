@@ -11,7 +11,7 @@ every page below is plain html and safe to read directly.
 
 - [home](https://anush.wiki/): education, projects, achievements, contact. the résumé
   in prose form, and the best single page if you only read one.
-- [blog index](https://anush.wiki/blog/): list of writing.
+- [blog index](https://anush.wiki/blog): list of writing.
 - [come kill my cluster!](https://anush.wiki/blog/raft): a raft key-value store written
   from scratch in go, running live on one oracle vm, with kill buttons anyone can press.
   covers the build story including two outages, and the measured throughput.
@@ -58,6 +58,17 @@ every page below is plain html and safe to read directly.
 - github: https://github.com/anushsonone
 - linkedin: https://www.linkedin.com/in/anushse
 - résumé (pdf): https://anush.wiki/docs/Anush_Sonone_Resume_2028_Current.pdf
+
+## machine-readable copies
+
+- every page has a markdown version: add `.md` to its path
+  (https://anush.wiki/index.md, https://anush.wiki/blog.md, https://anush.wiki/blog/raft.md),
+  or request the page itself with `Accept: text/markdown`.
+- [whole site in one file](https://anush.wiki/llms-full.txt): this file plus every page as markdown.
+- [rss feed](https://anush.wiki/feed.xml): blog posts, newest first.
+- [sitemap](https://anush.wiki/sitemap.xml)
+- structured data: json-ld `Person` and `ProfilePage` on the home page, `BlogPosting` on each post.
+- résumé shortcut: https://anush.wiki/resume redirects to the pdf.
 
 ## notes for agents
 

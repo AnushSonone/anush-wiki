@@ -5,10 +5,10 @@
     "node": "24.x"
   },
   "scripts": {
-    "sync-wiki": "node scripts/sync-wiki-public.mjs",
+    "sync-wiki": "node scripts/sync-wiki-public.mjs && node scripts/build-agent-files.mjs",
     "predev": "npm run sync-wiki",
     "prebuild": "npm run sync-wiki",
-    "postinstall": "node scripts/sync-wiki-public.mjs",
+    "postinstall": "npm run sync-wiki",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start",

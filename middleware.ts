@@ -43,7 +43,7 @@ export function middleware(request: NextRequest) {
 
   if (lower === '/blog/index.html') {
     const url = request.nextUrl.clone();
-    url.pathname = '/blog/';
+    url.pathname = '/blog';
     return NextResponse.redirect(url, 308);
   }
 

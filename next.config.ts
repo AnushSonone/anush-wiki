@@ -30,8 +30,25 @@ const nextConfig: NextConfig = {
       destination: `/blog/${slug}.html`,
     }));
 
+    /**
+     * Agents that ask for markdown (`Accept: text/markdown`) get the generated `.md` copy of the
+     * same page (see `scripts/build-agent-files.mjs`). Browsers never send that type, so they
+     * fall through to the html rewrites below. Each `.md` is also reachable by its own URL.
+     */
+    const wantsMarkdown = [{ type: 'header' as const, key: 'accept', value: '.*text/markdown.*' }];
+    const markdownRewrites = [
+      { source: '/', has: wantsMarkdown, destination: '/index.md' },
+      { source: '/blog', has: wantsMarkdown, destination: '/blog.md' },
+      ...BLOG_POST_SLUGS.map((slug) => ({
+        source: blogPostCanonicalPath(slug),
+        has: wantsMarkdown,
+        destination: `/blog/${slug}.md`,
+      })),
+    ];
+
     return {
       beforeFiles: [
+        ...markdownRewrites,
         { source: '/', destination: '/index.html' },
         { source: '/blog', destination: '/blog/index.html' },
         { source: '/blog/', destination: '/blog/index.html' },
@@ -58,13 +75,27 @@ const nextConfig: NextConfig = {
       ];
     });
 
+    /** Guessable résumé paths. Temporary on purpose: the PDF filename may change. */
+    const resumeRedirects = ['/resume', '/resume.pdf', '/cv', '/cv.pdf'].map((source) => ({
+      source,
+      destination: '/docs/Anush_Sonone_Resume_2028_Current.pdf',
+      permanent: false,
+    }));
+
     return [
       ...blogRedirects,
+      ...resumeRedirects,
+      { source: '/favicon.ico', destination: '/favicon.svg', permanent: false },
+      { source: '/rss.xml', destination: '/feed.xml', permanent: true },
+      { source: '/atom.xml', destination: '/feed.xml', permanent: true },
       { source: '/public/about/:file', destination: '/about/:file', permanent: true },
     ];
   },
   async headers() {
+    /** Pages that answer in html or markdown depending on `Accept` must say so to caches. */
+    const negotiated = ['/', '/blog', ...BLOG_POST_SLUGS.map((slug) => blogPostCanonicalPath(slug))];
     return [
+      ...negotiated.map((source) => ({ source, headers: [{ key: 'Vary', value: 'Accept' }] })),
       {
         source: '/:path*',
         headers: [
