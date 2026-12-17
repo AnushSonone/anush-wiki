@@ -1,7 +1,7 @@
 # anush sonone
 
 > cs @ ut austin, class of 2028, business minor. software engineering
-> intern at tesla on fx (factory execution system). works on products,
+> intern at tesla on fx (factory execution system), incoming at google. works on products,
 > infrastructure, and distributed systems, usually with data and a bit of ml.
 
 this site is a personal wiki: semantic html, one stylesheet, no framework runtime.

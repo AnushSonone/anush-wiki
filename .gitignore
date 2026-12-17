@@ -26,3 +26,6 @@ node_modules/
 
 # Local README preview (Mermaid rendered via CDN; regenerate as needed).
 /readme-preview.html
+
+# TypeScript incremental build cache.
+tsconfig.tsbuildinfo

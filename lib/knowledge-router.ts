@@ -11,6 +11,7 @@ export const ROUTE_CHAR_BUDGET = 3000;
 
 /** Chunk id → trigger. Order matters only as a tie-break within one message. */
 const TAGS: Array<[string, RegExp]> = [
+  ['google', /\b(google|gcp|cloud control|mcp|incoming|next summer)\b/i],
   ['tesla', /\b(tesla|fx|factory|fremont)\b/i],
   ['pwc', /\b(pwc|pricewaterhouse|tide|tax|azure|agreements?|foundry|service bus|document intelligence)\b/i],
   ['visa', /\b(visa|outbox|redis streams?|eks|fargate)\b/i],

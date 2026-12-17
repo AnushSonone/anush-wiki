@@ -35,9 +35,22 @@ const BLOG_FOR_ENTRY: Record<string, string> = {
  */
 const ENTRY_NOTES: Record<string, string> = {};
 
+/**
+ * Accepted roles the résumé PDF does not list yet. Each becomes its own chunk and a
+ * line in the overview and experience chunks; keep it in step with the home page line.
+ */
+const INCOMING_ROLES: Chunk[] = [
+  {
+    id: 'google',
+    title: 'Google',
+    text: 'Google: incoming software engineering intern on GCP Cloud Control Platform, working on agent and MCP infrastructure. Not started yet; dates are not published.',
+  },
+];
+
 /** Human labels for the one-line index the model always sees. Order is display order. */
 const INDEX_LABELS: Array<[string, string]> = [
   ['overview', 'school'],
+  ['google', 'google'],
   ['tesla', 'tesla'],
   ['pwc', 'pwc'],
   ['visa', 'visa'],
@@ -239,11 +252,14 @@ async function buildKnowledgeBase(): Promise<KnowledgeBase> {
     contact,
     education ? `Education: ${education}.` : '',
     experience.length ? `Experience: ${experience.map((e) => `${e.title} (${e.role || 'intern'})`).join(', ')}.` : '',
+    ...INCOMING_ROLES.map((r) => `Incoming: ${r.text}`),
     projects.length ? `Projects: ${projects.map((p) => p.header.split('|')[0]?.trim() ?? p.title).join('; ')}.` : '',
   ]
     .filter(Boolean)
     .join('\n');
   if (overview) chunks.push({ id: 'overview', title: 'overview', text: overview });
+
+  chunks.push(...INCOMING_ROLES);
 
   if (experience.length >= 2) {
     for (const e of experience) {
@@ -258,7 +274,10 @@ async function buildKnowledgeBase(): Promise<KnowledgeBase> {
     chunks.push({
       id: 'experience-all',
       title: 'all experience',
-      text: experience.map((e) => `${e.header}${e.role ? `: ${e.role}` : ''}`).join('\n'),
+      text: [
+        ...INCOMING_ROLES.map((r) => r.text),
+        ...experience.map((e) => `${e.header}${e.role ? `: ${e.role}` : ''}`),
+      ].join('\n'),
     });
   } else {
     console.warn('[published-context] résumé layout not recognised; falling back to one chunk');
