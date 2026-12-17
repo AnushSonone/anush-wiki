@@ -39,6 +39,8 @@ every page below is plain html and safe to read directly.
 
 ## experience
 
+- **google** — incoming software engineering intern on gcp cloud control platform,
+  working on agent and mcp infrastructure.
 - **tesla** — software engineering intern on the fx (factory execution system) team,
   working on distributed systems and infrastructure for factory software.
 - **pwc** — ai engineering intern, oct-nov 2026. chunks llc agreements into
